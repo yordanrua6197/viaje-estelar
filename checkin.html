@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Check-In — FLYYR</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="shortcut icon" href="https://ciencia.nasa.gov/wp-content/uploads/sites/2/2024/07/exploradores-de-ciencia-luna-vista-previa-del-poster.jpg?w=1024">
+
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-circulo">YR</div>
+    <div>
+      <div class="logo-nombre">FLYYR</div>
+      <div class="logo-sub">VIAJES ESPACIALES</div>
+    </div>
+  </a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="destinos.html">Destinos</a>
+    <a href="naves.html">Naves</a>
+    <a href="checkin.html" class="on">Check-In</a>
+  </nav>
+</header>
+
+<main>
+  <div class="centro">
+    <h2>CHECK-<span>IN</span></h2>
+    <p>COMPLETA TU RESERVA</p>
+    <div class="linea"></div>
+  </div>
+
+  <div class="ci-wrap">
+
+    <div class="caja">
+      <h3>DATOS DEL PASAJERO</h3>
+      <div class="campo"><label>Nombre completo</label><input id="nombre" type="text" placeholder="Yordan Rua"></div>
+      <div class="campo"><label>Número de documento</label><input id="doc" type="text" placeholder="123456789"></div>
+      <div class="campo"><label>Correo electrónico</label><input id="email" type="email" placeholder="Yordan@correo.com"></div>
+    </div>
+
+    <div class="caja">
+      <h3>DESTINO</h3>
+      <input type="hidden" id="destino">
+      <div class="sg">
+        <div class="si" data-v="luna"    onclick="selD(this)"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/330px-Full_Moon_Luc_Viatour.jpg" alt="Luna"><span>🌑 LUNA</span></div>
+        <div class="si" data-v="marte"   onclick="selD(this)"><img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&q=70" alt="Marte"><span>🔴 MARTE</span></div>
+        <div class="si" data-v="jupiter" onclick="selD(this)"><img src="https://images.unsplash.com/photo-1630839437035-dac17da580d0?w=200&q=70" alt="Júpiter"><span>🌀 JÚPITER</span></div>
+        <div class="si" data-v="saturno" onclick="selD(this)"><img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=200&q=70" alt="Saturno"><span>💍 SATURNO</span></div>
+        <div class="si" data-v="europa"  onclick="selD(this)"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=200&q=70" alt="Europa"><span>❄️ EUROPA</span></div>
+        <div class="si" data-v="titan"   onclick="selD(this)"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=200&q=70" alt="Titán"><span>🌫️ TITÁN</span></div>
+        <div class="si" data-v="neptuno" onclick="selD(this)"><img src="https://spaceplace.nasa.gov/all-about-neptune/sp/neptune1.sp.jpg" alt="Neptuno"><span>🌊 NEPTUNO</span></div>
+        <div class="si" data-v="venus"   onclick="selD(this)"><img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=200&q=70&hue=30" alt="Venus"><span>🔥 VENUS</span></div>
+      </div>
+    </div>
+
+    <div class="caja">
+      <h3>NAVE</h3>
+      <input type="hidden" id="nave">
+      <div class="sn">
+        <div class="si" data-v="Eco Explorer"  onclick="selN(this)"><img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=200&q=70" alt="Eco"><span>ECO EXPLORER</span></div>
+        <div class="si" data-v="Elite Voyager" onclick="selN(this)"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=200&q=70" alt="Elite"><span>ELITE VOYAGER</span></div>
+        <div class="si" data-v="Ultra Quantum" onclick="selN(this)"><img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=200&q=70" alt="Ultra"><span>ULTRA QUANTUM</span></div>
+      </div>
+    </div>
+
+    <button class="btn btn-oro" style="width:100%;padding:14px;font-size:14px;" onclick="generar()">
+    </button>
+
+    <div class="bp" id="bp">
+      <p style="font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.3);margin-bottom:10px;">PASE DE ABORDAJE</p>
+      <img class="pl" id="bp-pimg" src="" alt="">
+      <div class="dest" id="bp-dest"></div>
+      <div class="dur"  id="bp-dur"></div>
+      <img class="nv"  id="bp-nimg" src="" alt="">
+      <div class="datos">
+        <div class="dato"><label>PASAJERO</label><span id="bp-nom"></span></div>
+        <div class="dato"><label>DOCUMENTO</label><span id="bp-doc"></span></div>
+        <div class="dato"><label>NAVE</label><span id="bp-nave"></span></div>
+        <div class="dato"><label>SALIDA</label><span id="bp-fecha"></span></div>
+        <div class="dato"><label>PRECIO</label><span class="amarillo" id="bp-precio"></span></div>
+      </div>
+      <p style="font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.3);margin-bottom:5px;">FOLIO</p>
+      <div class="folio" id="bp-folio"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer><p>© 2026 FLYYR — Todos los derechos reservados 🚀</p></footer>
+
+<script>
+var D = {
+  luna:    { e:'🌑', n:'LUNA',    d:'3 días',   p:'$380,000',    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/330px-Full_Moon_Luc_Viatour.jpg' },
+  marte:   { e:'🔴', n:'MARTE',   d:'8 meses',  p:'$1,200,000',  img:'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=400&q=80' },
+  jupiter: { e:'🌀', n:'JÚPITER', d:'2.2 años', p:'$4,800,000',  img:'https://images.unsplash.com/photo-1630839437035-dac17da580d0?w=400&q=80' },
+  saturno: { e:'💍', n:'SATURNO', d:'3.5 años', p:'$6,500,000',  img:'https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=400&q=80' },
+  europa:  { e:'❄️', n:'EUROPA',  d:'2.5 años', p:'$7,200,000',  img:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&q=80' },
+  titan:   { e:'🌫️', n:'TITÁN',  d:'4 años',   p:'$8,900,000',  img:'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80' },
+  neptuno: { e:'🌊', n:'NEPTUNO', d:'12 años',  p:'$18,000,000', img:'https://spaceplace.nasa.gov/all-about-neptune/sp/neptune1.sp.jpg' },
+  venus:   { e:'🔥', n:'VENUS',   d:'5 meses',  p:'$950,000',    img:'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=400&q=80' }
+};
+
+var NI = {
+  'Eco Explorer':  'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=400&q=80',
+  'Elite Voyager': 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&q=80',
+  'Ultra Quantum': 'https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=400&q=80'
+};
+
+function selD(el) {
+  document.querySelectorAll('.sg .si').forEach(e => e.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('destino').value = el.dataset.v;
+}
+
+function selN(el) {
+  document.querySelectorAll('.sn .si').forEach(e => e.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('nave').value = el.dataset.v;
+}
+
+function folio(doc) {
+  var s = 0; for (var c of doc) s += c.charCodeAt(0);
+  return 'CJ-' + doc.slice(0,3).toUpperCase() + '-' + ((s % 9000) + 1000);
+}
+
+function fecha(doc) {
+  var s = 0; for (var c of doc) s += c.charCodeAt(0);
+  var f = new Date(); f.setDate(f.getDate() + (s % 365) + 30);
+  return String(f.getDate()).padStart(2,'0') + '/' + String(f.getMonth()+1).padStart(2,'0') + '/' + f.getFullYear();
+}
+
+function generar() {
+  var nom  = document.getElementById('nombre').value.trim();
+  var doc  = document.getElementById('doc').value.trim();
+  var eml  = document.getElementById('email').value.trim();
+  var dest = document.getElementById('destino').value;
+  var nave = document.getElementById('nave').value;
+
+  if (!nom)  return alert('Ingresa tu nombre.');
+  if (!doc)  return alert('Ingresa tu documento.');
+  if (!eml)  return alert('Ingresa tu correo.');
+  if (!dest) return alert('Selecciona un destino.');
+  if (!nave) return alert('Selecciona una nave.');
+
+  var d = D[dest];
+  document.getElementById('bp-pimg').src   = d.img;
+  document.getElementById('bp-dest').textContent  = d.e + '  ' + d.n;
+  document.getElementById('bp-dur').textContent   = 'Duración: ' + d.d;
+  document.getElementById('bp-nimg').src   = NI[nave];
+  document.getElementById('bp-nom').textContent   = nom.toUpperCase();
+  document.getElementById('bp-doc').textContent   = doc;
+  document.getElementById('bp-nave').textContent  = nave;
+  document.getElementById('bp-fecha').textContent = fecha(doc);
+  document.getElementById('bp-precio').textContent = d.p + ' USD';
+  document.getElementById('bp-folio').textContent  = folio(doc);
+
+  var bp = document.getElementById('bp');
+  bp.classList.add('show');
+  bp.scrollIntoView({ behavior: 'smooth' });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  var sd = localStorage.getItem('flyyr_destino');
+  if (sd) { var el = document.querySelector('.si[data-v="'+sd+'"]'); if (el) selD(el); localStorage.removeItem('flyyr_destino'); }
+
+  var sn = localStorage.getItem('flyyr_nave');
+  if (sn) { var el2 = document.querySelector('.si[data-v="'+sn+'"]'); if (el2) selN(el2); localStorage.removeItem('flyyr_nave'); }
+});
+</script>
+
+</body>
+</html>
