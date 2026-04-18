@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Naves — FLYYR</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="shortcut icon" href="https://ciencia.nasa.gov/wp-content/uploads/sites/2/2024/07/exploradores-de-ciencia-luna-vista-previa-del-poster.jpg?w=1024">
+
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-circulo">YR</div>
+    <div>
+      <div class="logo-nombre">FLYYR</div>
+      <div class="logo-sub">VIAJES ESPACIALES</div>
+    </div>
+  </a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="destinos.html">Destinos</a>
+    <a href="naves.html" class="on">Naves</a>
+    <a href="checkin.html">Check-In</a>
+  </nav>
+</header>
+
+<main>
+  <div class="centro">
+    <h2>NUESTRA <span>FLOTA</span></h2>
+    <p>SELECCIONA LA NAVE PARA TU MISIÓN</p>
+    <div class="linea"></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card nave eco">
+      <img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=400&q=80" alt="Eco Explorer">
+      <div class="cuerpo">
+        <div class="clase">CLASE ECONÓMICA</div>
+        <div class="nombre">🚀 ECO EXPLORER</div>
+        <ul>
+          <li>Cabina compartida (12 plazas)</li>
+          <li>Comida liofilizada incluida</li>
+          <li>Traje espacial incluido</li>
+          <li>WiFi básico a bordo</li>
+        </ul>
+        <div class="np">$100,000,000</div>
+        <button class="btn btn-borde" onclick="ir('Eco Explorer')">SELECCIONAR</button>
+      </div>
+    </div>
+
+    <div class="card nave elite">
+      <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&q=80" alt="Elite Voyager">
+      <div class="cuerpo">
+        <div class="clase">CLASE ÉLITE</div>
+        <div class="nombre">🚀 ELITE VOYAGER</div>
+        <ul>
+          <li>Cabina privada con ventana panorámica</li>
+          <li>Gastronomía gourmet espacial</li>
+          <li>WiFi premium + entretenimiento</li>
+          <li>Médico de a bordo 24/7</li>
+        </ul>
+        <div class="np">$3,500,000</div>
+        <button class="btn btn-oro" onclick="ir('Elite Voyager')">SELECCIONAR</button>
+      </div>
+    </div>
+
+    <div class="card nave ultra">
+      <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=400&q=80" alt="Ultra Quantum">
+      <div class="cuerpo">
+        <div class="clase">CLASE QUANTUM</div>
+        <div class="nombre">⚡ ULTRA QUANTUM</div>
+        <ul>
+          <li>Suite privada de lujo</li>
+          <li>Viajes 40% más rápidos</li>
+          <li>Chef exclusivo a bordo</li>
+          <li>Guía científico personal</li>
+        </ul>
+        <div class="np">$8,000,000</div>
+        <button class="btn btn-borde" onclick="ir('Ultra Quantum')">SELECCIONAR</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer><p>© 2026 FLYYR — Todos los derechos reservados 🚀</p></footer>
+
+<script>
+function ir(n) {
+  localStorage.setItem('flyyr_nave', n);
+  location.href = 'checkin.html';
+}
+</script>
+</body>
+</html>

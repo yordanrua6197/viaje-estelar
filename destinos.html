@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Destinos — FLYYR</title>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="shortcut icon" href="https://ciencia.nasa.gov/wp-content/uploads/sites/2/2024/07/exploradores-de-ciencia-luna-vista-previa-del-poster.jpg?w=1024">
+
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-circulo">YR</div>
+    <div>
+      <div class="logo-nombre">FLYYR</div>
+      <div class="logo-sub">VIAJES ESPACIALES</div>
+    </div>
+  </a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="destinos.html" class="on">Destinos</a>
+    <a href="naves.html">Naves</a>
+    <a href="checkin.html">Check-In</a>
+  </nav>
+</header>
+
+<main>
+  <div class="centro">
+    <h2>NUESTROS <span>DESTINOS</span></h2>
+    <p>8 DESTINOS — SISTEMA SOLAR</p>
+    <div class="linea"></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" onclick="ir('luna')">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/330px-Full_Moon_Luc_Viatour.jpg" alt="Luna">
+      <div class="emoji-abs">🌑</div>
+      <div class="cuerpo">
+        <h3>LUNA</h3>
+        <p>Alunizaje y caminata en la superficie con traje presurizado.</p>
+        <div class="pie"><span class="precio">$380,000</span><span class="tiempo">3 días · 384K km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('marte')">
+      <div class="badge rojo">POPULAR</div>
+      <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=400&q=80" alt="Marte">
+      <div class="emoji-abs">🔴</div>
+      <div class="cuerpo">
+        <h3>MARTE</h3>
+        <p>Explora Olympus Mons y el Valle Marineris. Base Ares I.</p>
+        <div class="pie"><span class="precio">$1,200,000</span><span class="tiempo">8 meses · 78M km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('jupiter')">
+      <img src="https://images.unsplash.com/photo-1630839437035-dac17da580d0?w=400&q=80" alt="Júpiter">
+      <div class="emoji-abs">🌀</div>
+      <div class="cuerpo">
+        <h3>JÚPITER</h3>
+        <p>Órbita alrededor del gigante gaseoso. Gran Mancha Roja.</p>
+        <div class="pie"><span class="precio">$4,800,000</span><span class="tiempo">2.2 años · 628M km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('saturno')">
+      <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?w=400&q=80" alt="Saturno">
+      <div class="emoji-abs">💍</div>
+      <div class="cuerpo">
+        <h3>SATURNO</h3>
+        <p>Vuelo rasante entre los anillos de hielo. Vista épica.</p>
+        <div class="pie"><span class="precio">$6,500,000</span><span class="tiempo">3.5 años · 1.2B km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('europa')">
+      <div class="badge cyan">NUEVO</div>
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&q=80" alt="Europa">
+      <div class="emoji-abs">❄️</div>
+      <div class="cuerpo">
+        <h3>EUROPA</h3>
+        <p>Luna helada de Júpiter. Submarino al océano interior.</p>
+        <div class="pie"><span class="precio">$7,200,000</span><span class="tiempo">2.5 años · 630M km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('titan')">
+      <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80" alt="Titán">
+      <div class="emoji-abs">🌫️</div>
+      <div class="cuerpo">
+        <h3>TITÁN</h3>
+        <p>Luna de Saturno. Lagos de metano y cielos naranja.</p>
+        <div class="pie"><span class="precio">$8,900,000</span><span class="tiempo">4 años · 1.3B km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('neptuno')">
+      <img src="https://spaceplace.nasa.gov/all-about-neptune/sp/neptune1.sp.jpg" alt="Neptuno">
+      <div class="emoji-abs">🌊</div>
+      <div class="cuerpo">
+        <h3>NEPTUNO</h3>
+        <p>El planeta más alejado. Vientos de 2,100 km/h.</p>
+        <div class="pie"><span class="precio">$18,000,000</span><span class="tiempo">12 años · 4.3B km</span></div>
+      </div>
+    </div>
+
+    <div class="card" onclick="ir('venus')">
+      <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=400&q=80" alt="Venus">
+      <div class="emoji-abs">🔥</div>
+      <div class="cuerpo">
+        <h3>VENUS</h3>
+        <p>El planeta más caliente. Órbita en nubes de ácido sulfúrico.</p>
+        <div class="pie"><span class="precio">$950,000</span><span class="tiempo">5 meses · 41M km</span></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer><p>© 2026 FLYYR — Todos los derechos reservados 🚀</p></footer>
+
+<script>
+function ir(d) {
+  localStorage.setItem('flyyr_destino', d);
+  location.href = 'checkin.html';
+}
+</script>
+</body>
+</html>
